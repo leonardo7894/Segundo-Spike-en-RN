@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import React, { ReactNode, useState } from "react";
 import {
   FlatList,
   ListRenderItem,
@@ -6,9 +6,8 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View,
+  View
 } from "react-native";
-
 type Item = {
   id: string;
   name: string;
@@ -42,7 +41,7 @@ export default function App() {
   const TargetaParaItemdeCompra = ({ item }: { item: Item }) => (
     <Pressable
       onPress={() => toggleItem(item.id)}
-      onLongPress={() => EliminarItemdeCompra(item.id)}
+      onLongPress={ () => EliminarItemdeCompra(item.id)}
       style={styles.row}
     >
            
@@ -61,11 +60,17 @@ export default function App() {
 
   return (
     <Contenedor>
-      <TituloPagina></TituloPagina>
+      <TituloPagina />
       <FormularioParaAgregarNuevoItem
         texto={texto}
         alIntroducirTexto={guardarTexto}
         alAgregarunItem={agregarItemdeCompra}
+      />
+      <ListaDeCompras
+        items={items}
+        ComponenteParaCadaItem={({ item }) => (
+          <TargetaParaItemdeCompra item={item} />
+        )}
       />
     </Contenedor>
   );
@@ -84,10 +89,10 @@ const ListaDeCompras = ({
   ComponenteParaCadaItem,
 }: {
   items: Item[];
-  ComponenteParaCadaItem: ListRenderItem<Item> | null | undefined;
+  ComponenteParaCadaItem: ListRenderItem<Item>;
 }) => {
   return (
-    <FlatList
+    <FlatList <Item>
       data={items}
       keyExtractor={(it) => it.id}
       renderItem={ComponenteParaCadaItem}
@@ -98,7 +103,7 @@ const ListaDeCompras = ({
       contentContainerStyle={{ paddingBottom: 32 }}
     />
   );
-};
+}; 
 
 const FormularioParaAgregarNuevoItem = ({
   texto,
