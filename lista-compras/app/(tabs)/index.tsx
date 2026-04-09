@@ -1,60 +1,50 @@
-import React, { ReactNode, useState } from "react";
+import useListaDeCompras from "@/hooks/useListaCompras";
+import { FormularioParaAgregarNuevoItem } from "@/src/componentes/FormularioParaAgregarNuevoItem";
+import { TituloPagina } from "@/src/componentes/TituloPagina";
+import React from "react";
 import {
   FlatList,
   ListRenderItem,
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
-  View
+  View,
 } from "react-native";
+import { Contenedor } from "./Contenedor";
 type Item = {
   id: string;
-  name: string;
-  done: boolean;
+  nombre: string;
+  estaChequeado: boolean;
 };
 
 export default function App() {
-  const [items, setItems] = useState<Item[]>([]);
-  const [texto, guardarTexto] = useState("");
-
-  const agregarItemdeCompra = () => {
-    const textoRecortado = texto.trim();
-    if (!textoRecortado) return;
-    setItems((prev) => [
-      ...prev,
-      { id: String(Date.now()), name: textoRecortado, done: false },
-    ]);
-    guardarTexto("");
-  };
-
-  const toggleItem = (id: string) => {
-    setItems((prev) =>
-      prev.map((it) => (it.id === id ? { ...it, done: !it.done } : it)),
-    );
-  };
-
-  const EliminarItemdeCompra = (id: string) => {
-    setItems((prev) => prev.filter((it) => it.id !== id));
-  };
+  const {
+    items,
+    texto,
+    guardarTexto,
+    cambiarIcono,
+    eliminarItemdeCompra,
+    agregarItemdeCompra,
+  } = useListaDeCompras();
 
   const TargetaParaItemdeCompra = ({ item }: { item: Item }) => (
     <Pressable
-      onPress={() => toggleItem(item.id)}
-      onLongPress={ () => EliminarItemdeCompra(item.id)}
+      onPress={() => cambiarIcono(item.id)}
+      onLongPress={() => eliminarItemdeCompra(item.id)}
       style={styles.row}
     >
-           
-      <Text style={[styles.rowText, item.done && styles.done]}>
-              {item.name}     
+      <Text style={[styles.rowText, item.estaChequeado && styles.done]}>
+        {item.nombre}
       </Text>
-           
+
       <Text
-        style={[styles.pill, item.done ? styles.pillDone : styles.pillTodo]}
+        style={[
+          styles.pill,
+          item.estaChequeado ? styles.pillDone : styles.pillTodo,
+        ]}
       >
-              {item.done ? "✔" : "•"}     
+        {item.estaChequeado ? "✔" : "•"}
       </Text>
-         
     </Pressable>
   );
 
@@ -76,14 +66,6 @@ export default function App() {
   );
 }
 
-const Contenedor = ({ children }: { children: ReactNode }) => {
-  return <View style={styles.container}>{children}</View>;
-};
-
-const TituloPagina = () => {
-  return <Text style={styles.title}>🛒 Lista de Compras</Text>;
-};
-
 const ListaDeCompras = ({
   items,
   ComponenteParaCadaItem,
@@ -92,7 +74,7 @@ const ListaDeCompras = ({
   ComponenteParaCadaItem: ListRenderItem<Item>;
 }) => {
   return (
-    <FlatList <Item>
+    <FlatList<Item>
       data={items}
       keyExtractor={(it) => it.id}
       renderItem={ComponenteParaCadaItem}
@@ -103,38 +85,9 @@ const ListaDeCompras = ({
       contentContainerStyle={{ paddingBottom: 32 }}
     />
   );
-}; 
-
-const FormularioParaAgregarNuevoItem = ({
-  texto,
-  alIntroducirTexto,
-  alAgregarunItem,
-}: {
-  texto: string;
-  alIntroducirTexto: (texto: string) => void;
-  alAgregarunItem: () => void;
-}) => {
-  return (
-    <View style={styles.inputRow}>
-             
-      <TextInput
-        value={texto}
-        onChangeText={alIntroducirTexto}
-        placeholder="Agregar producto (ej: Leche)"
-        style={styles.input}
-        returnKeyType="done"
-        onSubmitEditing={alAgregarunItem}
-      />
-             
-      <Pressable style={styles.addBtn} onPress={alAgregarunItem}>
-                 <Text style={styles.addTxt}>Agregar</Text>       
-      </Pressable>
-           
-    </View>
-  );
 };
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, gap: 12, backgroundColor: "#fff" },
   title: { fontSize: 24, fontWeight: "bold", marginTop: 12 },
   inputRow: { flexDirection: "row", gap: 8 },
