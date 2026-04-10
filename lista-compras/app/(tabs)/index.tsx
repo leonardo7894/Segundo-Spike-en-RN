@@ -1,17 +1,11 @@
-import useListaDeCompras from "@/hooks/useListaCompras";
+import useListaDeCompras from "@/hooks/useListaDeCompras";
 import { FormularioParaAgregarNuevoItem } from "@/src/componentes/FormularioParaAgregarNuevoItem";
 import { TituloPagina } from "@/src/componentes/TituloPagina";
 import React from "react";
-import {
-  FlatList,
-  ListRenderItem,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { Contenedor } from "./Contenedor";
-type Item = {
+import { Pressable, StyleSheet, Text } from "react-native";
+import { Contenedor } from "../../src/componentes/Contenedor";
+import { ListaDeCompras } from "../../src/componentes/ListaDeCompras";
+export type Item = {
   id: string;
   nombre: string;
   estaChequeado: boolean;
@@ -65,27 +59,6 @@ export default function App() {
     </Contenedor>
   );
 }
-
-const ListaDeCompras = ({
-  items,
-  ComponenteParaCadaItem,
-}: {
-  items: Item[];
-  ComponenteParaCadaItem: ListRenderItem<Item>;
-}) => {
-  return (
-    <FlatList<Item>
-      data={items}
-      keyExtractor={(it) => it.id}
-      renderItem={ComponenteParaCadaItem}
-      ListEmptyComponent={
-        <Text style={styles.empty}>Sin productos. ¡Agregá el primero! 😊</Text>
-      }
-      ItemSeparatorComponent={() => <View style={styles.sep} />}
-      contentContainerStyle={{ paddingBottom: 32 }}
-    />
-  );
-};
 
 export const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, gap: 12, backgroundColor: "#fff" },

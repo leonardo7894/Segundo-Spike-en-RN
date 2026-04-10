@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { styles } from ".";
+import { styles } from "../../app/(tabs)/index";
 
 export const FormularioParaAgregarNuevoItem = ({
   texto,
