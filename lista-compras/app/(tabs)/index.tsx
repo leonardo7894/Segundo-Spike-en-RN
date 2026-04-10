@@ -5,12 +5,7 @@ import React from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import { Contenedor } from "../../src/componentes/Contenedor";
 import { ListaDeCompras } from "../../src/componentes/ListaDeCompras";
-export type Item = {
-  id: string;
-  nombre: string;
-  estaChequeado: boolean;
-};
-
+import { Item } from "../../src/tipos/Item";
 export default function App() {
   const {
     items,

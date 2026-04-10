@@ -1,6 +1,7 @@
+import { Item } from "@/src/tipos/Item";
 import React from "react";
 import { FlatList, ListRenderItem, Text, View } from "react-native";
-import { Item, styles } from "../../app/(tabs)/index";
+import { styles } from "../../app/(tabs)/index";
 
 export const ListaDeCompras = ({
   items,
